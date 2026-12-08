@@ -30,6 +30,7 @@ def get_completion_periods(habit):
             periods.add(completion_date)
 
         elif habit.periodicity == "weekly":
+            # Use Monday as the key so all completions in a week count once.
             week_start = completion_date - timedelta(
                 days=completion_date.weekday()
             )
@@ -49,6 +50,7 @@ def get_longest_streak(habit):
     longest_streak = 1
     current_streak = 1
 
+    # Compare neighboring periods to find uninterrupted daily or weekly runs.
     for index in range(1, len(periods)):
         previous_period = periods[index - 1]
         current_period = periods[index]
